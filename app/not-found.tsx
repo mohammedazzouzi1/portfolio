@@ -1,0 +1,16 @@
+import Link from "next/link";
+export default function NotFound() {
+  return (
+    <main id="main" className="not-found container">
+      <span className="eyebrow">404</span>
+      <h1>
+        Page introuvable.
+        <br />
+        Page not found.
+      </h1>
+      <Link className="button primary" href="/">
+        Retour à l’accueil / Back home ↗
+      </Link>
+    </main>
+  );
+}
