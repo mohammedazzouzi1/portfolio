@@ -7,6 +7,7 @@ import {
   ProjectArchitecture,
   SecurityVisual,
   CommerceVisual,
+  SystemsVisual,
 } from "./architecture";
 import { ProjectPipeline } from "./projects/project-pipeline";
 import { Github } from "./brand-icons";
@@ -94,8 +95,10 @@ export function ProjectDetail({
             <ProjectPipeline kind="orders" locale={locale} />
           ) : p.slug === "smsi-platform" ? (
             <SecurityVisual locale={locale} />
-          ) : (
+          ) : p.slug === "shopmad" ? (
             <CommerceVisual locale={locale} />
+          ) : (
+            <SystemsVisual project={p} locale={locale} />
           )}
         </div>
         <div className="case-body">

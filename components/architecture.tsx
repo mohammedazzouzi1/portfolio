@@ -7,8 +7,10 @@ import {
   Database,
   ShoppingBag,
   ArrowUpRight,
+  Cpu,
 } from "lucide-react";
 import { engineering } from "@/data/engineering";
+import type { Project } from "@/data/projects";
 import type { Locale } from "@/lib/i18n";
 export function ProjectArchitecture({
   slug,
@@ -121,6 +123,35 @@ export function CommerceVisual({ locale }: { locale: Locale }) {
         <ArrowUpRight size={22} />
         <small>WhatsApp</small>
       </span>
+    </div>
+  );
+}
+export function SystemsVisual({
+  project,
+  locale,
+}: {
+  project: Project;
+  locale: Locale;
+}) {
+  return (
+    <div className="security-visual systems-visual">
+      <div className="plate-label">
+        <span>{project.category} / PIPELINE</span>
+        <Cpu size={17} />
+      </div>
+      <ol className="systems-stages">
+        {project.architecture.map((stage, i) => (
+          <li key={stage}>
+            <span className="boundary-index">0{i + 1}</span>
+            <strong>{stage}</strong>
+          </li>
+        ))}
+      </ol>
+      <p className="diagram-note">
+        {locale === "fr"
+          ? "Démo hors ligne et tests automatisés vérifiés · aucune clé requise"
+          : "Verified offline demo and automated tests · no credentials required"}
+      </p>
     </div>
   );
 }

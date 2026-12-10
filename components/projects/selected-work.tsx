@@ -33,7 +33,7 @@ function ProjectLinks({
 }
 export function SelectedWork({ locale }: { locale: Locale }) {
   const fr = locale === "fr";
-  const [n, w, s, shop] = projects;
+  const [n, w, s, shop, ...aiSystems] = projects;
   return (
     <section id="projects" className="section selected-work container">
       <SectionHeading
@@ -126,6 +126,42 @@ export function SelectedWork({ locale }: { locale: Locale }) {
         <CommerceVisual locale={locale} />
         <ProjectLinks project={shop} locale={locale} />
       </article>
+      <div className="systems-catalog">
+        <div className="systems-catalog-head">
+          <span className="eyebrow">
+            {fr
+              ? "05–11 / SYSTÈMES IA & AUTOMATISATION"
+              : "05–11 / AI SYSTEMS & AUTOMATION"}
+          </span>
+          <h3>
+            {fr
+              ? "Moteurs Python, orchestration d’agents et pipelines vérifiés."
+              : "Python engines, agent orchestration, and verified pipelines."}
+          </h3>
+          <p>
+            {fr
+              ? "Sept dépôts autonomes testés hors ligne avec démos déterministes, contrôles qualité automatisés et barrières de sécurité explicites."
+              : "Seven standalone repositories verified offline with deterministic demos, automated quality checks, and explicit safety gates."}
+          </p>
+        </div>
+        <div className="systems-grid">
+          {aiSystems.map((project, index) => (
+            <article key={project.slug} className="system-card">
+              <div className="system-card-top">
+                <span className="eyebrow">
+                  {String(index + 5).padStart(2, "0")} / {project.category}
+                </span>
+              </div>
+              <h4>{project.title}</h4>
+              <p>{project.summary[locale]}</p>
+              <div className="inline-stack">
+                {project.technologies.join(" · ")}
+              </div>
+              <ProjectLinks project={project} locale={locale} />
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

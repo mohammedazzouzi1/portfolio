@@ -1,6 +1,18 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-const slugs = ["nordvity", "whatsapp-orders", "smsi-platform", "shopmad"];
+const slugs = [
+  "nordvity",
+  "whatsapp-orders",
+  "smsi-platform",
+  "shopmad",
+  "multi-agent-orchestration-framework",
+  "cinematic-storytelling-engine",
+  "procedural-3d-visualization-engine",
+  "ai-media-automation-pipeline",
+  "cross-platform-publishing-engine",
+  "intelligent-educational-media-engine",
+  "autonomous-media-production-framework",
+];
 test("locale switching preserves project and sets document language", async ({
   page,
 }) => {

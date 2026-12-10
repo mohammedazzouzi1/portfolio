@@ -43,8 +43,8 @@ export const skills = [
   {
     code: "AUTOMATE",
     title: l("Les tâches répétitives", "Repeatable work"),
-    primary: ["FFmpeg", "Ollama"],
-    secondary: ["n8n", "AI workflows"],
+    primary: ["Python", "FFmpeg", "Ollama"],
+    secondary: ["Multi-Agent Systems", "Blender (bpy)", "AI workflows", "n8n"],
     description: l(
       "Orchestrer le traitement et garder la main.",
       "Orchestrate processing and retain control.",
